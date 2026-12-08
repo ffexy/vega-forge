@@ -1,0 +1,13 @@
+[Unit]
+Description=VEGA FORGE Qwen4 Furnace UI and API
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/vega-forge/server.env
+ExecStart=/opt/vega-forge/scripts/run-qwen4.sh
+Restart=on-failure
+RestartSec=10
+TimeoutStopSec=30
+
+[Install]
+WantedBy=default.target
