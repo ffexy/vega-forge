@@ -27,3 +27,9 @@ The ROCm image `mixa3607/rocm-gfx906:7.14-complete` and its dependencies are not
 ## Evidence
 
 Benchmark reports, CSV data, and the standalone PLE patch are published at https://github.com/ffexy/vega-forge-results. They are experimental measurements on 2×MI50 16 GB, not general performance guarantees.
+
+## Qwen4 DFlash2
+
+The DFlash2 target-layer capture is based on `ggml-org/llama.cpp` PR #33695: https://github.com/ggml-org/llama.cpp/pull/33695. The underlying source remains MIT-licensed.
+
+The draft architecture and weights are identified at https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2. The BF16 GGUF conversion used for local Q8_0 quantization is identified at https://huggingface.co/ponzles/Qwen4-35B-A3B-DFlash2-FP4-GGUF. No DFlash2 weights are redistributed in this repository.
