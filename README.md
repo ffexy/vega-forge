@@ -1,6 +1,16 @@
 # VEGA FORGE
 
-Dual-MI50 / Vega 20 inference build for Qwen4-35B-A3B with DFlash2 speculative decoding.
+## **121+ TG tok/s on 2 × AMD Instinct MI50**
+
+**Qwen4-35B-A3B + DFlash2 on Vega 20 / gfx906.** A dual-GPU Furnace build with an authenticated OpenAI-compatible server, Web UI, and measured performance through 128K.
+
+| **121.42** | **120.47** | **104.69** | **72.98** |
+|---:|---:|---:|---:|
+| TG tok/s at 8K | repetitive-code TG tok/s | production smoke TG tok/s | TG tok/s at 128K, F16 KV |
+
+**Reviving Vega. Engineering every token.**
+
+**[Quickstart](#run) · [Current settings](#current-verified-configuration) · [Benchmark evidence](https://github.com/ffexy/vega-forge-results) · [DFlash2 report](https://github.com/ffexy/vega-forge-results/blob/main/docs/DFLASH2.md)**
 
 This repository contains `sixvolts/llamacpp-gfx906-furnace` at upstream commit `9e48825174260fe90190fbfeb80db46e024bcfe9`, the VEGA FORGE PLE pipeline patch, the Qwen4 DFlash2 ATTN_MIX capture, reproducible build files, and deployment configuration.
 
