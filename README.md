@@ -4,6 +4,14 @@ Experimental dual-MI50 / Vega 20 inference build for Qwen4-35B-A3B.
 
 This repository contains the `sixvolts/llamacpp-gfx906-furnace` source at upstream commit `9e48825174260fe90190fbfeb80db46e024bcfe9`, plus the VEGA FORGE PLE pipeline patch, reproducible build files, launch configuration, and public benchmark links.
 
+## Deploy Qwen4 on 2x AMD MI50
+
+Start here for a dual-MI50 deployment on gfx906: build the Furnace engine with Docker, run the Web UI and OpenAI-compatible API, then validate performance against the published evidence.
+
+- [Engine source and deployment files](https://github.com/ffexy/vega-forge)
+- [Benchmarks and deployment evidence](https://github.com/ffexy/vega-forge-results)
+- [Full Qwen4 Furnace benchmark report](https://github.com/ffexy/vega-forge-results/blob/main/docs/VEGA-FORGE-QWEN4-FURNACE-2026-12-08.md)
+
 ## Current verified configuration
 
 - 2 × AMD Instinct MI50 / Radeon Pro VII, gfx906, 16 GiB VRAM each.
