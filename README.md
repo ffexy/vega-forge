@@ -66,12 +66,26 @@ Defaults:
 - `UBATCH=1024`
 - `CACHE_RAM=2048`
 - `IMAGE=vega-forge:local`
+- `LORA_FILE` is optional and empty by default
 
 Open `http://127.0.0.1:18090/` and use `http://127.0.0.1:18090/v1` as the OpenAI base URL. Model alias: `qwen4-heretic`.
 
 For a private overlay address, set `VEGA_HOST` explicitly and keep it out of public configuration. The launcher requires `LLAMA_API_KEY`; do not expose an unauthenticated listener.
 
 The DFlash2 weights are based on [RadixArk/Qwen4-35B-A3B-Dflash2](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2). A BF16 GGUF conversion is published at [ponzles/Qwen4-35B-A3B-DFlash2-FP4-GGUF](https://huggingface.co/ponzles/Qwen4-35B-A3B-DFlash2-FP4-GGUF). The measured Q8_0 file was produced locally with `llama-quantize`; model files are not redistributed here.
+
+## Optional Russian Fix LoRA
+
+The launcher accepts the Rank-1 [Russian Fix LoRA](https://huggingface.co/0xHgageface/Qwen4-35B-A3B-Russian-Fix-LoRA), intended to reduce CJK and unintended English leakage in Russian answers while preserving code and technical terms.
+
+Download `qwen4-35b-a3b-ru-fix.gguf` into the same directory as the target model and enable it explicitly:
+
+```bash
+export LORA_FILE=/absolute/path/qwen4-35b-a3b-ru-fix.gguf
+scripts/run-qwen4.sh
+```
+
+`LORA_FILE` is optional; omitting it preserves the original DFlash2 behavior. The adapter is Apache-2.0 and is not redistributed here. Russian-output quality and DFlash2 acceptance with this adapter have not been measured on this deployment yet.
 
 ## Systemd
 
